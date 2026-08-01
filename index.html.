@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚠ Security Scan</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+body{
+    background:#000;
+    color:#00ff66;
+    overflow:hidden;
+}
+
+#bg{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle,#111,#000 80%);
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:500px;
+    text-align:center;
+}
+
+h1{
+    font-size:35px;
+    color:red;
+    text-shadow:0 0 15px red;
+    margin-bottom:20px;
+}
+
+.status{
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.bar{
+    width:100%;
+    height:24px;
+    border:2px solid #00ff66;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    width:0%;
+    height:100%;
+    background:lime;
+    transition:.2s;
+}
+
+.percent{
+    margin-top:12px;
+    font-size:25px;
+}
+
+.hidden{
+    display:none;
+}
+
+#result{
+    animation:pop .6s;
+}
+
+#result h2{
+    color:#00ff00;
+    font-size:45px;
+    text-shadow:0 0 20px lime;
+}
+
+#result p{
+    color:#fff;
+    margin-top:15px;
+    font-size:22px;
+}
+
+button{
+    margin-top:30px;
+    padding:14px 35px;
+    border:none;
+    border-radius:40px;
+    background:#00ff66;
+    color:#000;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.glitch{
+    animation:glitch .08s infinite;
+}
+
+@keyframes glitch{
+0%{transform:translate(0);}
+25%{transform:translate(3px,-2px);}
+50%{transform:translate(-3px,2px);}
+75%{transform:translate(2px,-3px);}
+100%{transform:translate(0);}
+}
+
+.flash{
+    animation:flash .25s;
+}
+
+@keyframes flash{
+0%{background:#fff;}
+100%{background:#000;}
+}
+
+@keyframes pop{
+from{
+transform:scale(.5);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<div class="container">
+
+<div id="scan">
+
+<h1>⚠ VIRUS TERDETEKSI!</h1>
+
+<div class="status">
+Memindai Sistem...
+</div>
+
+<div class="bar">
+<div class="fill" id="fill"></div>
+</div>
+
+<div class="percent" id="percent">
+0%
+</div>
+
+</div>
+
+<div id="result" class="hidden">
+
+<h2>😂 TENANG!</h2>
+
+<p>
+INI CUMA PRANK 😆
+</p>
+
+<button onclick="location.reload()">
+ULANGI PRANK
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let fill=document.getElementById("fill");
+let percent=document.getElementById("percent");
+
+let p=0;
+
+let audio=new(window.AudioContext||window.webkitAudioContext)();
+
+function beep(){
+
+let osc=audio.createOscillator();
+let gain=audio.createGain();
+
+osc.type="square";
+osc.frequency.value=700;
+
+osc.connect(gain);
+gain.connect(audio.destination);
+
+gain.gain.value=.05;
+
+osc.start();
+
+setTimeout(()=>{
+osc.stop();
+},80);
+
+}
+
+let scan=setInterval(()=>{
+
+p++;
+
+fill.style.width=p+"%";
+percent.innerHTML=p+"%";
+
+document.body.classList.toggle("glitch");
+
+if(p%10==0){
+beep();
+document.body.classList.add("flash");
+setTimeout(()=>{
+document.body.classList.remove("flash");
+},120);
+}
+
+if(p>=100){
+
+clearInterval(scan);
+
+document.getElementById("scan").classList.add("hidden");
+
+document.getElementById("result").classList.remove("hidden");
+
+}
+
+},80);
+
+document.body.onclick=()=>{
+audio.resume();
+};
+
+</script>
+
+</body>
+</html>
